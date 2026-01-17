@@ -36,7 +36,7 @@
   left: -30px;
   width: clamp(160px, 30vw, 260px);
   height: clamp(240px, 42vw, 360px);
-  background-image: url("/hero-portrait.jpg");
+  background-image: url("/_MG_4512.JPG");
   background-size: cover;
   background-position: center right;
   filter: grayscale(1) blur(1px);
@@ -172,7 +172,7 @@
 }
 
 .hero-media::before {
-  background-image: url("/hero-portrait.jpg");
+  background-image: url("/_MG_4512.JPG");
   background-size: cover;
   background-position: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
