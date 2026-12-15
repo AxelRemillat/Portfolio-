@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(du -sh c:/Users/atlas/portfolio/public/images/RISE_screens/*)",
+      "Bash(du -sh c:/Users/atlas/portfolio/public/**/*)",
+      "Bash(vercel --prod)",
+      "Bash(du -sh /c/Users/atlas/portfolio/public/*)",
+      "Bash(sort -k5 -rh)",
+      "Bash(git add src/pages/parcours/ParcoursPage.tsx src/components/parcours/ParcoursSkills.tsx src/components/contact/ContactHero.tsx src/hooks/useViewCounter.ts src/components/Navbar.tsx src/styles/navbar.css)",
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(git add api/views.ts src/hooks/useViewCounter.ts src/components/Navbar.tsx)",
+      "Bash(git add src/styles/navbar.css src/components/Navbar.tsx)"
+    ]
+  }
+}
