@@ -17,9 +17,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     };
   }, [project]);
 
-  if (!project) {
-    return null;
-  }
+  if (!project) return null;
 
   const description = project.details ?? project.description;
 
@@ -29,6 +27,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {project.subtitle && (
           <p className="project-modal-subtitle">{project.subtitle}</p>
         )}
+
         <p className="project-modal-description">{description}</p>
 
         {project.tags?.length > 0 && (
@@ -41,9 +40,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
         )}
 
-        {project.images?.length > 0 && (
+        {(project.images?.length ?? 0) > 0 && (
           <div className="project-modal-gallery">
-            {project.images.map((image) => (
+            {project.images!.map((image) => (
               <img key={image} src={image} alt={project.title} loading="lazy" />
             ))}
           </div>
@@ -63,22 +62,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         <div className="project-modal-links">
           {project.repoUrl && (
-            <a
-              className="link"
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="link" href={project.repoUrl} target="_blank" rel="noreferrer">
               GitHub
             </a>
           )}
+
           {project.liveUrl && (
-            <a
-              className="link"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="link" href={project.liveUrl} target="_blank" rel="noreferrer">
               Démo
             </a>
           )}

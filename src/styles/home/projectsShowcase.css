@@ -1,0 +1,1181 @@
+/* ============================================================================
+   PROJECTS SHOWCASE - DESIGN AGENCE PREMIUM SUR FOND TRANSPARENT
+   Alternance gauche/droite, glass panels, numéros géants + num à côté texte
+   ============================================================================ */
+
+.projectsShowcase {
+  background: transparent;
+  padding: 6rem 0 3.5rem; /* ↓ réduit l’espace après le dernier projet */
+  position: relative;
+  overflow: hidden;
+}
+
+.projectsShowcaseContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+.projectsShowcaseHeader {
+  text-align: center;
+  margin-bottom: 4.5rem; /* ↓ moins d’air */
+  position: relative;
+  z-index: 2;
+}
+
+/* Enlève le “PORTFOLIO” du haut */
+.projectsShowcaseKicker {
+  display: none;
+}
+
+.projectsShowcaseTitle {
+  font-size: 3.25rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.96);
+  margin: 0 0 0.75rem;
+  line-height: 1.05;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.projectsShowcaseSubtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* Option : petit trait discret sous le header */
+.projectsShowcaseHeader::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 1px;
+  margin: 1.8rem auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+}
+
+/* ============================================================================
+   LISTE DE PROJETS
+   ============================================================================ */
+
+.projectsList {
+  display: flex;
+  flex-direction: column;
+  gap: 3.0rem; /* ↓ réduit l’espace entre les 2 projets */
+}
+
+/* ============================================================================
+   PROJECT CARD - ALTERNANCE GAUCHE/DROITE
+   ============================================================================ */
+
+.projectCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.25rem; /* ↓ moins large */
+  align-items: center;
+  min-height: 520px; /* ↓ moins haut */
+  cursor: pointer;
+}
+
+.projectCard:hover .projectCard__contentInner {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.48);
+}
+
+/* Numéro géant en arrière-plan - visible sur fond sombre */
+.projectCard__number {
+  position: absolute;
+  font-size: 18rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.028);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+}
+
+/* Projet à gauche : image à gauche, texte à droite */
+.projectCard--left .projectCard__number {
+  left: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.projectCard--left .projectCard__media {
+  order: 1;
+}
+
+.projectCard--left .projectCard__content {
+  order: 2;
+}
+
+/* Projet à droite : image à droite, texte à gauche */
+.projectCard--right .projectCard__number {
+  right: -1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.projectCard--right .projectCard__media {
+  order: 2;
+}
+
+.projectCard--right .projectCard__content {
+  order: 1;
+}
+
+/* ============================================================================
+   IMAGE AVEC CLIP-PATH ARC
+   ============================================================================ */
+
+.projectCard__media {
+  position: relative;
+  z-index: 1;
+}
+
+.projectCard__mediaInner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem;
+  /* Fond sombre pour couvrir la transparence des PNG (logo RISE etc.) */
+  background: rgba(5, 9, 20, 0.85);
+
+  /* Clip-path arc incliné (octogone doux) */
+  clip-path: polygon(
+    10% 0%,
+    90% 0%,
+    100% 10%,
+    100% 90%,
+    90% 100%,
+    10% 100%,
+    0% 90%,
+    0% 10%
+  );
+
+  /* Shadow premium */
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55),
+    0 10px 30px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projectCard--left .projectCard__mediaInner {
+  transform: rotate(-3deg);
+}
+
+.projectCard--right .projectCard__mediaInner {
+  transform: rotate(3deg);
+}
+
+.projectCard__mediaInner:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.projectCard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projectCard__mediaInner:hover .projectCard__img {
+  transform: scale(1.05);
+}
+
+/* ============================================================================
+   CONTENU TEXTE AVEC GLASS PANEL + NUMERO À COTE DU TEXTE
+   ============================================================================ */
+
+.projectCard__content {
+  position: relative;
+  z-index: 2;
+}
+
+.projectCard__contentInner {
+  max-width: 520px;
+  padding: 2.35rem 2.4rem;
+  border-radius: 1.5rem;
+
+  /* Glass panel lisible sans fond blanc */
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  position: relative;
+}
+
+/* Alignement alterné */
+.projectCard--left .projectCard__contentInner {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.projectCard--right .projectCard__contentInner {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* ---- NUM à côté du texte (style screen 2) ----
+   On crée une petite pastille en haut du texte.
+   Comme tu as 2 projets, on mappe via nth-child.
+*/
+.projectCard:nth-child(1) .projectCard__contentInner {
+  --small-num: "01";
+}
+.projectCard:nth-child(2) .projectCard__contentInner {
+  --small-num: "02";
+}
+
+.projectCard__contentInner::before {
+  content: var(--small-num);
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.projectCard__kicker {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 0.9rem;
+}
+
+.projectCard__title {
+  font-size: 2.35rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.98);
+  margin-bottom: 1.15rem;
+  line-height: 1.06;
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.projectCard__desc {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  margin-bottom: 1.8rem;
+}
+
+/* ============================================================================
+   TAGS
+   ============================================================================ */
+
+.projectCard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.projectTag {
+  display: inline-block;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.8125rem;
+  font-weight: 520;
+  color: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.projectTag:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.projectCard__microProof {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.01em;
+  margin-bottom: 1.6rem;
+  margin-top: -0.8rem;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+   CTA BUTTON
+   ============================================================================ */
+
+.projectCard__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.9rem;
+  font-size: 0.93rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.projectCard__cta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.projectCard__cta:hover::before {
+  width: 320px;
+  height: 320px;
+}
+
+.projectCard__cta:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 0, 0, 1);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.projectCard__cta svg {
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.projectCard__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+  .projectsShowcase {
+    padding: 1rem 0 1rem;
+  }
+
+  .projectsShowcaseHeader {
+    margin-bottom: 0rem;
+  }
+
+  .projectsShowcaseTitle {
+    font-size: 0rem;
+  }
+
+  .projectsList {
+    gap: 5.2rem;
+  }
+
+  .projectCard {
+    gap: 3.2rem;
+    min-height: 470px;
+  }
+
+  .projectCard__number {
+    font-size: 14rem;
+  }
+
+  .projectCard__title {
+    font-size: 2.05rem;
+  }
+
+  .projectCard__contentInner {
+    padding: 2rem;
+  }
+
+  .projectCard__contentInner::before {
+    top: -14px;
+    left: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .projectsShowcase {
+    padding: 4rem 0 2.5rem;
+  }
+
+  .projectsShowcaseContainer {
+    padding: 0 1.5rem;
+  }
+
+  .projectsShowcaseHeader {
+    margin-bottom: 3rem;
+  }
+
+  .projectsShowcaseTitle {
+    font-size: 2rem;
+  }
+
+  .projectsShowcaseSubtitle {
+    font-size: 0.98rem;
+  }
+
+  .projectsList {
+    gap: 4.25rem;
+  }
+
+  .projectCard {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    min-height: auto;
+  }
+
+  .projectCard--left .projectCard__media,
+  .projectCard--right .projectCard__media {
+    order: 1;
+  }
+
+  .projectCard--left .projectCard__content,
+  .projectCard--right .projectCard__content {
+    order: 2;
+  }
+
+  .projectCard__number {
+    font-size: 9rem;
+    opacity: 0.55;
+  }
+
+  .projectCard--left .projectCard__number,
+  .projectCard--right .projectCard__number {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .projectCard__contentInner {
+    max-width: 100%;
+    padding: 1.75rem;
+  }
+
+  .projectCard--left .projectCard__contentInner,
+  .projectCard--right .projectCard__contentInner {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .projectCard__title {
+    font-size: 1.75rem;
+  }
+
+  .projectCard__desc {
+    font-size: 1rem;
+  }
+
+  .projectCard__mediaInner {
+    transform: rotate(0deg) !important;
+  }
+
+  .projectCard__contentInner::before {
+    top: -12px;
+    left: 14px;
+    padding: 7px 11px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Petit mobile */
+@media (max-width: 480px) {
+  .projectsShowcase {
+    padding: 3rem 0 2.25rem;
+  }
+
+  .projectsShowcaseTitle {
+    font-size: 1.75rem;
+  }
+
+  .projectCard__number {
+    font-size: 6.5rem;
+  }
+
+  .projectCard__title {
+    font-size: 1.5rem;
+  }
+
+  .projectCard__contentInner {
+    padding: 1.5rem;
+  }
+
+  .projectCard__cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================================================
+   PROJECT MODAL — REDESIGN (lisible, compact, sections richies)
+   ============================================================================ */
+
+.projectModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.projectModalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  border: none;
+}
+
+.projectModalPanel {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(14, 18, 28, 0.97);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── HEADER ── */
+.projectModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.projectModalHeaderContent { flex: 1; min-width: 0; }
+
+.projectModalKicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 0.2rem;
+}
+
+.projectModalTitle {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.96);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.projectModalClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.projectModalClose:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+/* ── STATS BAR ── */
+.projectModalStats {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.projectModalStat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.9rem 0.5rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  gap: 0.2rem;
+}
+
+.projectModalStat:last-child { border-right: none; }
+
+.projectModalStatValue {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.projectModalStatLabel {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  text-align: center;
+}
+
+/* ── BODY ── */
+.projectModalBody {
+  overflow-y: scroll; /* scroll > auto : évite le reflow au hover */
+  flex: 1;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  /* GPU layer : élimine la saccade au pavé tactile */
+  transform: translateZ(0);
+  will-change: scroll-position;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* ── TIMELINE ── */
+.projectModalTimeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pmTimeline__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.pmTimeline__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.pmTimeline__step--done .pmTimeline__dot {
+  background: rgba(52, 211, 153, 0.9);
+  border-color: rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.pmTimeline__step--current .pmTimeline__dot {
+  background: rgba(96, 165, 250, 0.9);
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+  animation: timelinePulse 1.8s ease-in-out infinite;
+}
+
+.pmTimeline__step--next .pmTimeline__dot {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes timelinePulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(96, 165, 250, 0.4); }
+  50%       { box-shadow: 0 0 16px rgba(96, 165, 250, 0.7); }
+}
+
+.pmTimeline__line {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.pmTimeline__step--done .pmTimeline__line {
+  background: rgba(52, 211, 153, 0.3);
+}
+
+.pmTimeline__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+
+.pmTimeline__step--done .pmTimeline__label  { color: rgba(52, 211, 153, 0.9); }
+.pmTimeline__step--current .pmTimeline__label { color: rgba(96, 165, 250, 0.9); }
+
+/* ── CONTENT ── */
+.projectModalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* ── SECTION ── */
+.pmSection {
+  padding: 1rem 1.2rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.2s ease;
+}
+
+.pmSection + .pmSection { margin-top: 0.4rem; }
+
+.pmSection:hover { background: rgba(255, 255, 255, 0.035); }
+
+.pmSection--heroVideo {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.pmSection--heroVideo:hover { background: transparent; }
+
+.pmSection--vision {
+  border-color: rgba(255, 200, 80, 0.2);
+  background: rgba(255, 180, 40, 0.04);
+}
+
+.pmSection__text--vision {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.pmSection--highlight {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(250, 204, 21, 0.04);
+}
+
+.pmSection--proof {
+  border-color: rgba(167, 139, 250, 0.18);
+  background: rgba(167, 139, 250, 0.04);
+}
+
+.pmSection--recruiter {
+  border-color: rgba(96, 165, 250, 0.2);
+  background: rgba(96, 165, 250, 0.05);
+}
+
+.pmSection__header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.pmSection__icon { font-size: 1rem; line-height: 1; }
+
+.pmSection__title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.pmSection__text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 0.6rem;
+}
+
+.pmSection__list {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pmSection__list li {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.55;
+}
+
+.pmSection__list--2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1.5rem;
+}
+
+.pmSection__objectives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.pmSection__objective {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(52, 211, 153, 0.9);
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+.pmSection__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.pmSection__pill {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+.pmSection__stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.pmSection__stackItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pmSection__stackCat {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.pmSection__stackVal {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pmSection__callout {
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: rgba(167, 139, 250, 0.85);
+  line-height: 1.6;
+}
+
+.pmSection__recruiterText {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── GALERIE & VIDÉO ── */
+.projectModalGallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.projectModalGalleryImg {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  object-fit: cover;
+}
+
+.projectModalVideo {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0.5rem;
+}
+
+.projectModalVideo iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ── SCREENSHOTS INLINE DANS UNE SECTION ── */
+.pmSection__screenshots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.pmSection__screenshot {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  object-fit: cover;
+  display: block;
+}
+
+/* ── IMAGE PLEINE LARGEUR ── */
+.pmSection__fullImg {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  object-fit: cover;
+  display: block;
+}
+
+.pmSection__fullImg--mt {
+  margin-top: 0.9rem;
+}
+
+.pmSection__screenshot--zoomable,
+.pmSection__fullImg--zoomable {
+  cursor: zoom-in;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pmSection__screenshot--zoomable:hover,
+.pmSection__fullImg--zoomable:hover {
+  opacity: 0.88;
+  transform: scale(1.01);
+}
+
+/* ── LIGHTBOX ── */
+.pmLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  border: none;
+  padding: 1.5rem;
+}
+
+.pmLightbox__img {
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+  animation: lightboxIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.pmLightbox__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+/* ── VIDÉO LOCALE ── */
+.pmSection__videoWrap {
+  margin-top: 0.6rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #000;
+}
+
+/* ── IFRAME YOUTUBE (16:9) ── */
+.pmSection__iframeWrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  margin-top: 0.6rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pmSection__iframeWrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.pmSection__video {
+  width: 100%;
+  display: block;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+/* ── WIP STATE ── */
+.pmWip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 3.5rem 2rem;
+  text-align: center;
+}
+
+.pmWip__label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.pmWip__dots {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.pmWip__dots span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  animation: wipDot 1.2s ease-in-out infinite;
+}
+
+.pmWip__dots span:nth-child(2) { animation-delay: 0.2s; }
+.pmWip__dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wipDot {
+  0%, 80%, 100% { transform: scale(1);   opacity: 0.35; }
+  40%           { transform: scale(1.5); opacity: 1;    }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .projectModalOverlay { padding: 0; }
+
+  .projectModalPanel {
+    max-height: 100dvh;
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  .projectModalTitle { font-size: 1.05rem; }
+
+  .projectModalStat { padding: 0.7rem 0.3rem; }
+  .projectModalStatValue { font-size: 1.1rem; }
+
+  .pmSection__list--2col {
+    grid-template-columns: 1fr;
+  }
+
+  .pmSection__stack {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  }
+}
